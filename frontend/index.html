@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f4f6f8;
+        }
+        h1 { color: #243b53; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th { background: #243b53; color: white; }
+    </style>
+</head>
+<body>
+
+<h1>Employee Management System</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+        </tr>
+    </thead>
+    <tbody id="employees"></tbody>
+</table>
+
+<script>
+fetch('/api/employees')
+    .then(response => response.json())
+    .then(data => {
+        const table = document.getElementById('employees');
+
+        data.forEach(employee => {
+            const row = document.createElement('tr');
+
+            [employee.id, employee.name, employee.department]
+                .forEach(value => {
+                    const cell = document.createElement('td');
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+
+            table.appendChild(row);
+        });
+    })
+    .catch(error => console.error('Error:', error));
+</script>
+
+</body>
+</html>
+
